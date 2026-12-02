@@ -1,0 +1,16 @@
+[project]
+name = "w8-case"
+version = "1.0.0"
+description = "Lecture 8 – state transition testing: models in Python, SklepTO account and orders"
+requires-python = ">=3.10"
+dependencies = ["selenium==4.49.0", "pytest==9.1.1", "pytest-html==4.2.0", "PyMySQL==1.2.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]          # only tests/ is collected (not examples/)
+pythonpath = ["src"]           # `import statemachine`, `import webtests` work without installing
+addopts = "-ra"                # short summary of failed/skipped/xfailed tests
+markers = [
+    "ui: test that drives the browser (Selenium); skip with -m \"not ui\"",
+    "db: gray-box test that reads or writes the SklepTO database (PyMySQL)",
+]
+xfail_strict = true            # an unexpected pass of xfail = failure
